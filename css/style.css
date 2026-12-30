@@ -84,11 +84,29 @@ h2 { font-size:clamp(1.6rem,4vw,2.3rem); margin-bottom:14px; }
 
 /* ---------- Hero ---------- */
 .hero {
+  position:relative;
   background:
     radial-gradient(1000px 500px at 85% -10%, rgba(247,148,29,.25), transparent 60%),
     linear-gradient(150deg, #0b2433 0%, #123e58 55%, #0f2d3d 100%);
   color:#eaf4fb; overflow:hidden;
 }
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background:url(../assets/img/hero-bg-web.jpg) center 35% / cover no-repeat;
+  opacity:.38;
+}
+.hero-bg::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(8,26,40,.95) 0%, rgba(8,26,40,.72) 42%, rgba(8,26,40,.35) 70%, rgba(8,26,40,.5) 100%);
+}
+.hero-content { position:relative; z-index:1; }
+.hero-badge {
+  position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:4;
+  display:flex; align-items:center; gap:8px; white-space:nowrap;
+  background:rgba(255,255,255,.94); color:var(--deep); font-size:.78rem; font-weight:700;
+  padding:7px 14px; border-radius:999px; box-shadow:var(--shadow);
+}
+.hero-badge .dot { width:8px; height:8px; border-radius:50%; background:var(--green); }
 .hero .container { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; padding-top:70px; padding-bottom:80px; }
 .hero h1 {
   color:#fff; font-size:clamp(1.9rem,5vw,3.1rem); font-weight:900; margin:12px 0 18px;
